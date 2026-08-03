@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DompetKu,Dasbor Utama</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        button, .clickable-item, a { -webkit-tap-highlight-color: transparent; }
+        input[type="number"]::-webkit-inner-spin-button, 
+        input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans pb-16 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav id="main-nav" class="sticky top-0 z-50 bg-blue-600 text-white p-4 shadow-md">
+        <div class="container mx-auto max-w-5xl flex flex-wrap justify-between items-center">
+            <h1 class="text-2xl font-black tracking-tight flex items-center gap-2 cursor-pointer hover:text-yellow-300 transition" onclick="switchPage('beranda')">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                DompetKu
+            </h1>
+            
+            <button id="hamburger-btn" class="md:hidden flex items-center p-2 focus:outline-none hover:text-yellow-300 transition" onclick="toggleMenu()">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+
+            <div id="nav-menu" class="hidden w-full md:flex md:w-auto mt-4 md:mt-0 transition-all duration-300 ease-in-out">
+                <ul class="flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-8 font-medium text-base bg-blue-700 md:bg-transparent py-4 px-6 md:p-0 rounded-2xl md:rounded-none text-center">
+                    <li><button onclick="switchPage('beranda')" class="w-full py-2 md:py-0 hover:text-yellow-300 transition outline-none">Beranda</button></li>
+                    <li><button onclick="switchPage('fitur')" class="w-full py-2 md:py-0 hover:text-yellow-300 transition outline-none">Fitur</button></li>
+                    <li><button onclick="switchPage('bantuan')" class="w-full py-2 md:py-0 hover:text-yellow-300 transition outline-none">Bantuan</button></li>
+                    <li><button onclick="switchPage('akun')" class="w-full py-2 md:py-0 hover:text-yellow-300 transition outline-none">Akun Saya</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- main-->
+    <main class="flex-grow relative w-full h-full">
+
+        <!--  HALAMAN BERANDA  -->
+        <section id="beranda" class="page-section container mx-auto max-w-5xl px-4 py-8 md:py-12">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6" id="sapaan-beranda">Halo, Pengguna! 👋</h2>
+
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-3xl p-6 md:p-10 text-white shadow-xl mb-10 relative overflow-hidden">
+                <div class="relative z-10">
+                    <p class="text-blue-200 mb-1 font-medium">Total Saldo Aktif</p>
+                    <h2 id="teks-saldo" class="text-4xl md:text-5xl font-black mb-6 tracking-tight">Rp 1.250.000</h2>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="switchPage('halaman-topup')" class="flex-1 bg-white text-blue-700 py-3.5 rounded-xl font-bold shadow-lg hover:bg-slate-50 active:scale-95 transition flex justify-center items-center gap-2 outline-none">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg> Top Up
+                        </button>
+                        <button onclick="switchPage('halaman-transfer')" class="flex-1 bg-blue-500/30 backdrop-blur-sm text-white border border-blue-400/50 py-3.5 rounded-xl font-bold hover:bg-blue-500/50 active:scale-95 transition flex justify-center items-center gap-2 outline-none">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg> Transfer
+                        </button>
+                    </div>
+                </div>
+                <div class="absolute -right-10 -top-10 w-64 h-64 bg-white opacity-10 rounded-full blur-3xl"></div>
+                <div class="absolute right-20 -bottom-10 w-40 h-40 bg-blue-400 opacity-20 rounded-full blur-2xl"></div>
+            </div>
+
+            <div class="mb-4 flex justify-between items-end">
+                <h3 class="text-xl font-bold text-slate-800">Layanan Favorit</h3>
+            </div>
+            <div class="grid grid-cols-4 gap-3 md:gap-6 text-center">
+                <div class="clickable-item cursor-pointer group active:scale-95 transition-all" onclick="switchPage('halaman-pulsa')">
+                    <div class="w-14 h-14 md:w-16 md:h-16 mx-auto bg-white rounded-2xl flex items-center justify-center text-blue-600 mb-3 shadow-sm border border-slate-100 group-hover:shadow-md group-hover:border-blue-200 transition-all text-2xl">📱</div>
+                    <span class="text-xs md:text-sm font-semibold text-slate-600 group-hover:text-blue-600 transition-colors">Pulsa</span>
+                </div>
+                <div class="clickable-item cursor-pointer group active:scale-95 transition-all" onclick="switchPage('halaman-listrik')">
+                    <div class="w-14 h-14 md:w-16 md:h-16 mx-auto bg-white rounded-2xl flex items-center justify-center text-blue-600 mb-3 shadow-sm border border-slate-100 group-hover:shadow-md group-hover:border-blue-200 transition-all text-2xl">⚡</div>
+                    <span class="text-xs md:text-sm font-semibold text-slate-600 group-hover:text-blue-600 transition-colors">Listrik</span>
+                </div>
+                <div class="clickable-item cursor-pointer group active:scale-95 transition-all" onclick="switchPage('halaman-pdam')">
+                    <div class="w-14 h-14 md:w-16 md:h-16 mx-auto bg-white rounded-2xl flex items-center justify-center text-blue-600 mb-3 shadow-sm border border-slate-100 group-hover:shadow-md group-hover:border-blue-200 transition-all text-2xl">💧</div>
+                    <span class="text-xs md:text-sm font-semibold text-slate-600 group-hover:text-blue-600 transition-colors">Air PDAM</span>
+                </div>
+                <div class="clickable-item cursor-pointer group active:scale-95 transition-all" onclick="switchPage('halaman-games')">
+                    <div class="w-14 h-14 md:w-16 md:h-16 mx-auto bg-white rounded-2xl flex items-center justify-center text-blue-600 mb-3 shadow-sm border border-slate-100 group-hover:shadow-md group-hover:border-blue-200 transition-all text-2xl">🎮</div>
+                    <span class="text-xs md:text-sm font-semibold text-slate-600 group-hover:text-blue-600 transition-colors">Games</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Halaman Transaksi -->
+        <section id="halaman-topup" class="page-section hidden container mx-auto max-w-xl px-4 py-6 md:py-8">
+            <div class="flex items-center gap-4 mb-6">
+                <button onclick="switchPage('beranda')" class="w-10 h-10 bg-white rounded-full shadow-sm flex items-center justify-center text-slate-600 hover:bg-slate-100 transition outline-none"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg></button>
+                <h2 class="text-xl font-bold text-slate-800">Isi Saldo (Top Up)</h2>
+            </div>
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 mb-6">
+                <label class="block text-sm font-medium text-slate-500 mb-2">Mau isi berapa?</label>
+                <div class="flex items-center text-2xl font-black text-slate-800 border-b-2 border-slate-200 focus-within:border-green-500 pb-2 transition">
+                    <span class="mr-2">Rp</span>
+                    <input type="number" id="input-topup" class="w-full outline-none bg-transparent" placeholder="0" oninput="validasiTopUp()">
+                </div>
+            </div>
+            <h3 class="text-lg font-bold mb-4">Pilih Cepat</h3>
+            <div class="grid grid-cols-2 gap-4 mb-24">
+                <div class="card-topup bg-white p-4 rounded-xl border-2 border-slate-100 cursor-pointer transition text-center" onclick="pilihTopUpCepat(this, 50000)"><h4 class="text-lg font-black text-slate-700">Rp 50.000</h4></div>
+                <div class="card-topup bg-white p-4 rounded-xl border-2 border-slate-100 cursor-pointer transition text-center" onclick="pilihTopUpCepat(this, 100000)"><h4 class="text-lg font-black text-slate-700">Rp 100.000</h4></div>
+                <div class="card-topup bg-white p-4 rounded-xl border-2 border-slate-100 cursor-pointer transition text-center" onclick="pilihTopUpCepat(this, 200000)"><h4 class="text-lg font-black text-slate-700">Rp 200.000</h4></div>
+                <div class="card-topup bg-white p-4 rounded-xl border-2 border-slate-100 cursor-pointer transition text-center" onclick="pilihTopUpCepat(this, 500000)"><h4 class="text-lg font-black text-slate-700">Rp 500.000</h4></div>
+            </div>
+            <div class="fixed bottom-0 left-0 w-full bg-white border-t p-4 z-40">
+                <button id="btn-topup" disabled class="w-full max-w-xl mx-auto block bg-slate-300 text-slate-500 py-3.5 rounded-xl font-bold text-lg transition outline-none" onclick="prosesTopUp()">Top Up Sekarang</button>
+            </div>
+        </section>
+
+        <section id="halaman-transfer" class="page-section hidden container mx-auto max-w-xl px-4 py-6 md:py-8">
+            <div class="flex items-center gap-4 mb-6">
+                <button onclick="switchPage('beranda')" class="w-10 h-10 bg-white rounded-full shadow-sm flex items-center justify-center text-slate-600 hover:bg-slate-100 transition outline-none"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg></button>
+                <h2 class="text-xl font-bold text-slate-800">Transfer Uang</h2>
+            </div>
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 mb-6">
+                <label class="block text-sm font-medium text-slate-500 mb-2">No. HP / Rekening Tujuan</label>
+                <input type="number" id="input-transfer-no" class="w-full text-xl font-bold text-slate-800 border-b-2 border-slate-200 focus:border-blue-600 outline-none pb-2 transition mb-6" placeholder="Contoh: 081234567890" oninput="validasiTransfer()">
+                
+                <label class="block text-sm font-medium text-slate-500 mb-2">Nominal Transfer</label>
+                <div class="flex items-center text-2xl font-black text-slate-800 border-b-2 border-slate-200 focus-within:border-blue-600 pb-2 transition">
+                    <span class="mr-2">Rp</span>
+                    <input type="number" id="input-transfer-nominal" class="w-full outline-none bg-transparent" placeholder="0" oninput="validasiTransfer()">
+                </div>
+            </div>
+            <div class="fixed bottom-0 left-0 w-full bg-white border-t p-4 z-40">
+                <button id="btn-transfer" disabled class="w-full max-w-xl mx-auto block bg-slate-300 text-slate-500 py-3.5 rounded-xl font-bold text-lg transition outline-none" onclick="prosesTransfer()">Transfer Sekarang</button>
+            </div>
+        </section>
+
+        <!-- Pulsa -->
+        <section id="halaman-pulsa" class="page-section hidden container mx-auto max-w-xl px-4 py-6 md:py-8">
+            <div class="flex items-center gap-4 mb-6"><button onclick="switchPage('beranda')" class="w-10 h-10 bg-white rounded-full shadow-sm flex items-center justify-center text-slate-600 outline-none"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg></button><h2 class="text-xl font-bold">Beli Pulsa & Data</h2></div>
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 mb-6"><label class="block text-sm font-medium text-slate-500 mb-2">Nomor Telepon</label><input type="number" id="input-pulsa" class="w-full text-xl font-bold border-b-2 border-slate-200 focus:border-blue-600 outline-none pb-2" placeholder="081234567890" oninput="validasiPulsa()"></div>
+            <h3 class="text-lg font-bold mb-4">Pilih Nominal</h3>
+            <div class="grid grid-cols-2 gap-4 mb-24">
+                <div class="card-pulsa bg-white p-4 rounded-xl border-2 border-slate-100 cursor-pointer" onclick="pilihPulsa(this, '10.000', 11500)"><h4 class="text-xl font-black mb-1">10.000</h4><p class="text-sm font-medium text-slate-500">Rp 11.500</p></div>
+                <div class="card-pulsa bg-white p-4 rounded-xl border-2 border-slate-100 cursor-pointer" onclick="pilihPulsa(this, '20.000', 21500)"><h4 class="text-xl font-black mb-1">20.000</h4><p class="text-sm font-medium text-slate-500">Rp 21.500</p></div>
+            </div>
+            <div class="fixed bottom-0 left-0 w-full bg-white border-t p-4 z-40"><button id="btn-pulsa" disabled class="w-full max-w-xl mx-auto block bg-slate-300 text-slate-500 py-3.5 rounded-xl font-bold text-lg" onclick="bayar('Pulsa')">Lanjutkan</button></div>
+        </section>
+        
+        <!-- Listrik -->
+        <section id="halaman-listrik" class="page-section hidden container mx-auto max-w-xl px-4 py-6 md:py-8">
+            <div class="flex items-center gap-4 mb-6"><button onclick="switchPage('beranda')" class="w-10 h-10 bg-white rounded-full shadow-sm flex items-center justify-center text-slate-600 outline-none"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg></button><h2 class="text-xl font-bold">Token Listrik</h2></div>
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 mb-6"><label class="block text-sm font-medium text-slate-500 mb-2">No. Meter / ID Pelanggan</label><input type="number" id="input-listrik" class="w-full text-xl font-bold border-b-2 border-slate-200 focus:border-yellow-500 outline-none pb-2" placeholder="Contoh: 14123456789" oninput="validasiListrik()"></div>
+            <h3 class="text-lg font-bold mb-4">Pilih Token</h3>
+            <div class="grid grid-cols-2 gap-4 mb-24">
+                <div class="card-listrik bg-white p-4 rounded-xl border-2 border-slate-100 cursor-pointer" onclick="pilihListrik(this, '50.000', 52000)"><h4 class="text-xl font-black mb-1">50.000</h4><p class="text-sm font-medium text-slate-500">Rp 52.000</p></div>
+                <div class="card-listrik bg-white p-4 rounded-xl border-2 border-slate-100 cursor-pointer" onclick="pilihListrik(this, '100.000', 102000)"><h4 class="text-xl font-black mb-1">100.000</h4><p class="text-sm font-medium text-slate-500">Rp 102.000</p></div>
+            </div>
+            <div class="fixed bottom-0 left-0 w-full bg-white border-t p-4 z-40"><button id="btn-listrik" disabled class="w-full max-w-xl mx-auto block bg-slate-300 text-slate-500 py-3.5 rounded-xl font-bold text-lg" onclick="bayar('Listrik')">Lanjutkan</button></div>
+        </section>
+        
+        <!-- PDAM -->
+        <section id="halaman-pdam" class="page-section hidden container mx-auto max-w-xl px-4 py-6 md:py-8">
+            <div class="flex items-center gap-4 mb-6"><button onclick="switchPage('beranda')" class="w-10 h-10 bg-white rounded-full shadow-sm flex items-center justify-center text-slate-600 outline-none"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg></button><h2 class="text-xl font-bold">Tagihan Air PDAM</h2></div>
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 mb-6">
+                <label class="block text-sm font-medium text-slate-500 mb-2">Wilayah / Kota</label>
+                <select class="w-full text-lg font-medium border-b-2 border-slate-200 focus:border-blue-400 outline-none pb-2 mb-4 bg-transparent"><option>PDAM Bandarmasih</option><option>PDAM Kota Jakarta</option><option>PDAM Intan Banjar</option></select>
+                <label class="block text-sm font-medium text-slate-500 mb-2 mt-4">Nomor Pelanggan</label>
+                <input type="number" id="input-pdam" class="w-full text-xl font-bold border-b-2 border-slate-200 focus:border-blue-400 outline-none pb-2" placeholder="0001234567" oninput="validasiPdamInput()">
+                <button id="btn-cek-pdam" disabled class="w-full mt-6 bg-slate-300 text-slate-500 py-3 rounded-xl font-bold" onclick="cekTagihanPdam()">Cek Tagihan</button>
+            </div>
+            <div id="detail-tagihan" class="hidden bg-blue-50 border border-blue-200 p-5 rounded-2xl mb-24">
+                <h3 class="font-bold text-blue-800 mb-4 border-b border-blue-200 pb-2">Rincian Tagihan</h3>
+                <div class="flex justify-between mb-2"><span class="text-slate-600">Nama</span><span class="font-bold" id="nama-pdam-dinamis">Pengguna</span></div>
+                <div class="flex justify-between mb-2"><span class="text-slate-600">Bulan</span><span class="font-bold">Juli 2026</span></div>
+                <div class="flex justify-between mt-4 pt-2 border-t border-blue-200"><span class="text-slate-600">Total Tagihan</span><span class="font-black text-xl text-blue-700">Rp 85.500</span></div>
+            </div>
+            <div class="fixed bottom-0 left-0 w-full bg-white border-t p-4 z-40"><button id="btn-pdam" disabled class="w-full max-w-xl mx-auto block bg-slate-300 text-slate-500 py-3.5 rounded-xl font-bold text-lg" onclick="bayar('PDAM')">Lanjutkan Pembayaran</button></div>
+        </section>
+
+        <!-- Games -->
+        <section id="halaman-games" class="page-section hidden container mx-auto max-w-xl px-4 py-6 md:py-8">
+            <div class="flex items-center gap-4 mb-6"><button onclick="switchPage('beranda')" class="w-10 h-10 bg-white rounded-full shadow-sm flex items-center justify-center text-slate-600 outline-none"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg></button><h2 class="text-xl font-bold">Voucher Games</h2></div>
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 mb-6">
+                <label class="block text-sm font-medium text-slate-500 mb-2">Pilih Game</label>
+                <select class="w-full text-lg font-bold border-b-2 border-slate-200 focus:border-purple-500 outline-none pb-2 mb-4 bg-transparent text-purple-700"><option>Mobile Legends (Diamonds)</option><option>Free Fire (Diamonds)</option></select>
+                <label class="block text-sm font-medium text-slate-500 mb-2 mt-4">User ID / Player ID</label>
+                <input type="text" id="input-games" class="w-full text-xl font-bold border-b-2 border-slate-200 focus:border-purple-500 outline-none pb-2" placeholder="Contoh: 12345678" oninput="validasiGames()">
+            </div>
+            <h3 class="text-lg font-bold mb-4">Pilih Item</h3>
+            <div class="grid grid-cols-2 gap-4 mb-24">
+                <div class="card-games bg-white p-4 rounded-xl border-2 border-slate-100 cursor-pointer" onclick="pilihGames(this, '86 Diamonds', 24000)"><h4 class="text-xl font-black text-purple-700 mb-1">💎 86</h4><p class="text-sm font-medium text-slate-500">Rp 24.000</p></div>
+                <div class="card-games bg-white p-4 rounded-xl border-2 border-slate-100 cursor-pointer" onclick="pilihGames(this, '172 Diamonds', 48000)"><h4 class="text-xl font-black text-purple-700 mb-1">💎 172</h4><p class="text-sm font-medium text-slate-500">Rp 48.000</p></div>
+            </div>
+            <div class="fixed bottom-0 left-0 w-full bg-white border-t p-4 z-40"><button id="btn-games" disabled class="w-full max-w-xl mx-auto block bg-slate-300 text-slate-500 py-3.5 rounded-xl font-bold text-lg" onclick="bayar('Games')">Lanjutkan</button></div>
+        </section>
+
+        <!--HALAMAN FITUR & BANTUAN -->
+        <section id="fitur" class="page-section hidden container mx-auto max-w-5xl px-4 py-8 md:py-16 text-center">
+            <h2 class="text-3xl font-bold text-slate-800 mb-4">Fitur DompetKu</h2>
+            <p class="text-slate-500 mb-12">Berbagai kemudahan dalam satu genggaman.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-start gap-4"><div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 shrink-0 text-2xl">💸</div><div><h3 class="text-xl font-bold text-slate-800 mb-2">Transfer Bebas Biaya</h3><p class="text-slate-500 text-sm">Kirim uang ke sesama pengguna DompetKu atau bank lain tanpa biaya admin hingga 10x per bulan.</p></div></div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-start gap-4"><div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 shrink-0 text-2xl">🛡️</div><div><h3 class="text-xl font-bold text-slate-800 mb-2">Keamanan Kata Sandi</h3><p class="text-slate-500 text-sm">Dilengkapi dengan sistem verifikasi kata sandi yang kuat.</p></div></div>
+            </div>
+        </section>
+        
+        <section id="bantuan" class="page-section hidden container mx-auto max-w-3xl px-4 py-8 md:py-16">
+            <h2 class="text-3xl font-bold text-slate-800 mb-8 text-center">Pusat Bantuan</h2>
+            <div class="space-y-4">
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100"><h3 class="font-bold text-lg text-blue-700 mb-2">Lupa Kata Sandi?</h3><p class="text-slate-600 text-sm">Masuk ke menu Akun Saya > Pengaturan Keamanan > Lupa Kata Sandi.</p></div>
+            </div>
+            <div class="mt-8 text-center bg-blue-50 p-6 rounded-2xl border border-blue-100"><button onclick="alert('Menghubungkan ke Customer Service...')" class="bg-blue-600 text-white px-6 py-2 rounded-xl font-bold shadow hover:bg-blue-700 outline-none">Hubungi CS Kami</button></div>
+        </section>
+
+        <!--  HALAMAN AKUN SAYA-->
+        <section id="akun" class="page-section hidden container mx-auto max-w-xl px-4 py-8 md:py-16">
+            <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-100 text-center relative">
+                <div class="absolute top-6 right-6">
+                    <span class="inline-flex items-center gap-1 bg-gradient-to-r from-yellow-400 to-yellow-500 text-white px-3 py-1 rounded-full text-xs font-bold shadow-sm">
+                        <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0115 15a3.984 3.984 0 01-2.67-1.033 1 1 0 01-.285-1.05l1.41-4.398L10 10.3l-3.455-1.782 1.41 4.398a1 1 0 01-.285 1.05A3.984 3.984 0 015 15a3.989 3.989 0 01-2.67-1.033 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.788l1.599.799L9 4.323V3a1 1 0 011-1z" clip-rule="evenodd"></path></svg>
+                        Premium
+                    </span>
+                </div>
+                
+                <div class="w-24 h-24 bg-blue-100 rounded-full mx-auto mb-4 flex items-center justify-center text-blue-600 text-4xl font-bold border-4 border-white shadow-md" id="avatar-inisial"></div>
+                <h2 class="text-2xl font-bold text-slate-800" id="profil-nama"></h2>
+                <p class="text-slate-500 mb-8" id="profil-telp"></p>
+
+                <div class="flex flex-col gap-3 text-left">
+                    <button onclick="switchPage('edit-profil')" class="w-full bg-slate-50 p-4 rounded-xl font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 border border-transparent flex justify-between items-center transition outline-none group">
+                        <div class="flex items-center gap-3"><svg class="w-5 h-5 text-slate-400 group-hover:text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg> Edit Profil</div> 
+                        <span class="text-slate-400 group-hover:translate-x-1 transition-transform">➔</span>
+                    </button>
+                    <button onclick="switchPage('riwayat-transaksi')" class="w-full bg-slate-50 p-4 rounded-xl font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 border border-transparent flex justify-between items-center transition outline-none group">
+                        <div class="flex items-center gap-3"><svg class="w-5 h-5 text-slate-400 group-hover:text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg> Riwayat Transaksi</div> 
+                        <span class="text-slate-400 group-hover:translate-x-1 transition-transform">➔</span>
+                    </button>
+                    <button onclick="switchPage('pengaturan-keamanan')" class="w-full bg-slate-50 p-4 rounded-xl font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 border border-transparent flex justify-between items-center transition outline-none group">
+                        <div class="flex items-center gap-3"><svg class="w-5 h-5 text-slate-400 group-hover:text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg> Pengaturan Keamanan</div> 
+                        <span class="text-slate-400 group-hover:translate-x-1 transition-transform">➔</span>
+                    </button>
+                    <button onclick="logoutUser()" class="w-full mt-4 bg-red-50 text-red-600 p-4 rounded-xl font-bold hover:bg-red-100 active:scale-95 transition outline-none flex justify-center items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg> Keluar (Log Out)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!--HALAMAN EDIT PROFIL  -->
+        <section id="edit-profil" class="page-section hidden container mx-auto max-w-xl px-4 py-6 md:py-8">
+            <button onclick="switchPage('akun')" class="flex items-center text-slate-500 hover:text-blue-600 mb-6 transition font-medium">
+                <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg> Kembali ke Akun
+            </button>
+            <h2 class="text-2xl font-bold text-slate-800 mb-6">Edit Profil</h2>
+            
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Nama Lengkap</label>
+                        <input type="text" id="edit-nama" value="" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:border-blue-600 focus:bg-white outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Email</label>
+                        <input type="email" id="edit-email" placeholder="contoh@email.com" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:border-blue-600 focus:bg-white outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Nomor Telepon</label>
+                        <input type="tel" id="edit-telp" value="" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:border-blue-600 focus:bg-white outline-none transition" disabled>
+                        <p class="text-xs text-slate-400 mt-1">*Nomor telepon tidak dapat diubah (terikat pada akun).</p>
+                    </div>
+                </div>
+                <button onclick="simpanProfil()" class="w-full mt-8 bg-blue-600 text-white py-3.5 rounded-xl font-bold shadow-md hover:bg-blue-700 active:scale-95 transition outline-none">Simpan Perubahan</button>
+            </div>
+        </section>
+
+        <!-- HALAMAN RIWAYAT TRANSAKSI -->
+        <section id="riwayat-transaksi" class="page-section hidden container mx-auto max-w-xl px-4 py-6 md:py-8">
+            <button onclick="switchPage('akun')" class="flex items-center text-slate-500 hover:text-blue-600 mb-6 transition font-medium">
+                <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg> Kembali ke Akun
+            </button>
+            <h2 class="text-2xl font-bold text-slate-800 mb-6">Riwayat Transaksi</h2>
+            
+            <div id="wadah-riwayat" class="space-y-3">
+                <!-- Transaksi akan otomatis ditambahkan ke sini oleh JavaScript -->
+            </div>
+            
+        </section>
+
+        <!-- HALAMAN PENGATURAN KEAMANAN -->
+        <section id="pengaturan-keamanan" class="page-section hidden container mx-auto max-w-xl px-4 py-6 md:py-8">
+            <button onclick="switchPage('akun')" class="flex items-center text-slate-500 hover:text-blue-600 mb-6 transition font-medium">
+                <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg> Kembali ke Akun
+            </button>
+            <h2 class="text-2xl font-bold text-slate-800 mb-6">Keamanan Akun</h2>
+            
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 mb-6">
+                <h3 class="font-bold text-slate-800 mb-4 border-b border-slate-100 pb-2">Ubah Kata Sandi / PIN</h3>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Kata Sandi Lama</label>
+                        <input type="password" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:border-blue-600 outline-none transition" placeholder="••••••••">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Kata Sandi Baru</label>
+                        <input type="password" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:border-blue-600 outline-none transition" placeholder="••••••••">
+                    </div>
+                </div>
+                <button onclick="simpanKeamanan()" class="w-full mt-6 bg-blue-600 text-white py-3 rounded-xl font-bold shadow-sm hover:bg-blue-700 active:scale-95 transition outline-none">Perbarui Kata Sandi</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="main-footer" class="bg-slate-100 text-slate-500 text-center py-6 border-t border-slate-200 mt-auto">
+        <p class="text-sm">&copy; 2026 Copyright Raudatul Jannah.</p>
+    </footer>
+
+    
+    <script>
+        // Cek Sesi (Redirect ke login jika belum masuk)
+        if(localStorage.getItem('isLoggedIn') !== 'true') {
+            window.location.href = 'index.html';
+        }
+
+        let saldoSaatIni = 1250000;
+        let namaUser = localStorage.getItem('registeredNama') || "Pengguna"; 
+        let noTelp = localStorage.getItem('registeredTelp') || "081234567890"; 
+        let riwayatTransaksi = JSON.parse(localStorage.getItem('riwayatTransaksi')) || [];
+
+        function formatRupiah(angka) {
+            return "Rp " + angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+        function formatTelp(str) {
+            return str.replace(/(\d{4})(\d{4})(\d{4,})/, '$1-$2-$3');
+        }
+        function updateTampilanSaldo() {
+            document.getElementById('teks-saldo').innerText = formatRupiah(saldoSaatIni);
+        }
+
+        function renderRiwayat() {
+            const wadah = document.getElementById('wadah-riwayat');
+            wadah.innerHTML = ''; 
+
+            if (riwayatTransaksi.length === 0) {
+                wadah.innerHTML = `<div class="text-center py-10 text-slate-400 font-medium">Belum ada transaksi. Ayo mulai transaksi pertamamu!</div>`;
+                return;
+            }
+
+            const riwayatTerbalik = [...riwayatTransaksi].reverse();
+
+            riwayatTerbalik.forEach(trx => {
+                const isMasuk = trx.jenis === 'masuk';
+                const warnaIkon = isMasuk ? 'text-green-600 bg-green-100' : 'text-red-600 bg-red-100';
+                const ikon = isMasuk ? '⬇️' : '⚡'; 
+                const warnaTeks = isMasuk ? 'text-green-600' : 'text-slate-700';
+                const tanda = isMasuk ? '+' : '-';
+
+                wadah.innerHTML += `
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex justify-between items-center">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 ${warnaIkon} rounded-full flex items-center justify-center text-xl">${ikon}</div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">${trx.judul}</h4>
+                                <p class="text-xs text-slate-400">${trx.waktu}</p>
+                            </div>
+                        </div>
+                        <span class="font-bold ${warnaTeks}">${tanda} ${formatRupiah(trx.nominal)}</span>
+                    </div>
+                `;
+            });
+        }
+
+        function catatTransaksi(judul, nominal, jenis) {
+            const tanggal = new Date();
+            const waktuTeks = tanggal.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute:'2-digit' }).replace(',', ' •') + ' WITA';
+
+            riwayatTransaksi.push({
+                judul: judul,
+                nominal: nominal,
+                jenis: jenis,
+                waktu: waktuTeks
+            });
+
+            localStorage.setItem('riwayatTransaksi', JSON.stringify(riwayatTransaksi));
+            renderRiwayat();
+        }
+
+        
+        // INISIALISASI DATA SAAT HALAMAN DIMUAT
+        
+        window.onload = () => {
+            document.getElementById('sapaan-beranda').innerText = `Halo, ${namaUser.split(' ')[0]}! 👋`;
+            document.getElementById('profil-nama').innerText = namaUser;
+            document.getElementById('profil-telp').innerText = formatTelp(noTelp);
+            document.getElementById('edit-nama').value = namaUser;
+            document.getElementById('edit-telp').value = noTelp;
+            
+            const inisial = namaUser.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+            document.getElementById('avatar-inisial').innerText = inisial;
+            document.getElementById('nama-pdam-dinamis').innerText = namaUser;
+
+            updateTampilanSaldo();
+            renderRiwayat();
+        };
+
+        
+        // MENU NAVIGASI (SPA Internal Halaman Utama)
+        
+        function toggleMenu() {
+            const navMenu = document.getElementById('nav-menu');
+            navMenu.classList.toggle('hidden');
+        }
+
+        function switchPage(pageId) {
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => page.classList.add('hidden'));
+            document.getElementById(pageId).classList.remove('hidden');
+            window.scrollTo(0, 0);
+
+            const navMenu = document.getElementById('nav-menu');
+            if (navMenu && !navMenu.classList.contains('hidden') && window.innerWidth < 768) {
+                navMenu.classList.add('hidden');
+            }
+        }
+
+        
+        // LOGOUT & PENGATURAN
+        
+        function logoutUser() {
+            let konfirmasi = confirm('Apakah Anda yakin ingin keluar?');
+            if(konfirmasi) {
+                localStorage.removeItem('isLoggedIn');
+                window.location.href = 'index.html';
+            }
+        }
+
+        function simpanProfil() {
+            const namaBaru = document.getElementById('edit-nama').value;
+            if(namaBaru.trim() !== '') {
+                namaUser = namaBaru;
+                localStorage.setItem('registeredNama', namaUser);
+
+                document.getElementById('profil-nama').innerText = namaUser;
+                document.getElementById('sapaan-beranda').innerText = `Halo, ${namaUser.split(' ')[0]}! 👋`;
+                document.getElementById('nama-pdam-dinamis').innerText = namaUser;
+                const inisial = namaUser.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+                document.getElementById('avatar-inisial').innerText = inisial;
+                
+                alert('✅ Profil berhasil diperbarui!');
+                switchPage('akun');
+            } else {
+                alert('Nama tidak boleh kosong.');
+            }
+        }
+
+        function simpanKeamanan() {
+            alert('✅ Kata sandi berhasil diperbarui!');
+            switchPage('akun');
+        }
+
+        
+        // LOGIKA TRANSAKSI
+        
+        function validasiTopUp() {
+            const input = document.getElementById('input-topup').value;
+            const btn = document.getElementById('btn-topup');
+            if (input >= 10000) {
+                btn.disabled = false; btn.innerText = `Top Up ${formatRupiah(input)}`;
+                btn.className = "w-full max-w-xl mx-auto block bg-green-500 text-white hover:bg-green-600 py-3.5 rounded-xl font-bold text-lg shadow-md transition outline-none";
+            } else {
+                btn.disabled = true; btn.innerText = 'Minimal Rp 10.000';
+                btn.className = "w-full max-w-xl mx-auto block bg-slate-300 text-slate-500 py-3.5 rounded-xl font-bold text-lg transition outline-none";
+            }
+        }
+
+        function pilihTopUpCepat(element, nominal) {
+            document.querySelectorAll('.card-topup').forEach(c => c.classList.remove('border-green-500', 'bg-green-50', 'text-green-700'));
+            element.classList.add('border-green-500', 'bg-green-50', 'text-green-700');
+            document.getElementById('input-topup').value = nominal;
+            validasiTopUp();
+        }
+
+        function prosesTopUp() {
+            const nominal = parseInt(document.getElementById('input-topup').value);
+            saldoSaatIni += nominal;
+            catatTransaksi('Top Up Saldo', nominal, 'masuk');
+            updateTampilanSaldo();
+            alert(`✅ TOP UP BERHASIL\n\nSaldo ditambahkan sebesar ${formatRupiah(nominal)}.`);
+            document.getElementById('input-topup').value = '';
+            document.querySelectorAll('.card-topup').forEach(c => c.classList.remove('border-green-500', 'bg-green-50', 'text-green-700'));
+            validasiTopUp();
+            switchPage('beranda');
+        }
+
+        function validasiTransfer() {
+            const no = document.getElementById('input-transfer-no').value;
+            const nominal = document.getElementById('input-transfer-nominal').value;
+            const btn = document.getElementById('btn-transfer');
+            if (no.length >= 10 && nominal >= 10000) {
+                btn.disabled = false; btn.innerText = `Kirim ${formatRupiah(nominal)}`;
+                btn.className = "w-full max-w-xl mx-auto block bg-blue-600 text-white hover:bg-blue-700 py-3.5 rounded-xl font-bold text-lg shadow-md transition outline-none";
+            } else {
+                btn.disabled = true; btn.innerText = 'Isi data dengan benar (Min. Rp 10.000)';
+                btn.className = "w-full max-w-xl mx-auto block bg-slate-300 text-slate-500 py-3.5 rounded-xl font-bold text-lg transition outline-none";
+            }
+        }
+
+        function prosesTransfer() {
+            const no = document.getElementById('input-transfer-no').value;
+            const nominal = parseInt(document.getElementById('input-transfer-nominal').value);
+            if (saldoSaatIni < nominal) {
+                alert(`❌ TRANSFER GAGAL\nSaldo tidak mencukupi.\nSaldo saat ini: ${formatRupiah(saldoSaatIni)}`);
+                return; 
+            }
+            saldoSaatIni -= nominal;
+            catatTransaksi(`Transfer ke ${no}`, nominal, 'keluar');
+            updateTampilanSaldo();
+            alert(`✅ TRANSFER BERHASIL\n\nBerhasil mengirim dana sebesar ${formatRupiah(nominal)} ke ${no}.`);
+            document.getElementById('input-transfer-no').value = '';
+            document.getElementById('input-transfer-nominal').value = '';
+            validasiTransfer();
+            switchPage('beranda');
+        }
+
+        let dataPulsa = { item: null, harga: 0 };
+        let dataListrik = { item: null, harga: 0 };
+        let dataGames = { item: null, harga: 0 };
+        let hargaPdam = 85500;
+
+        function pilihPulsa(element, item, harga) {
+            document.querySelectorAll('.card-pulsa').forEach(card => card.classList.remove('border-blue-600', 'bg-blue-50'));
+            element.classList.add('border-blue-600', 'bg-blue-50');
+            dataPulsa = { item, harga }; validasiPulsa();
+        }
+        function validasiPulsa() {
+            const no = document.getElementById('input-pulsa').value; const btn = document.getElementById('btn-pulsa');
+            if (no.length >= 10 && dataPulsa.item) {
+                btn.disabled = false; btn.innerText = `Bayar ${formatRupiah(dataPulsa.harga)}`;
+                btn.className = "w-full max-w-xl mx-auto block bg-blue-600 text-white hover:bg-blue-700 py-3.5 rounded-xl font-bold text-lg shadow-md transition outline-none";
+            } else {
+                btn.disabled = true; btn.innerText = 'Lanjutkan';
+                btn.className = "w-full max-w-xl mx-auto block bg-slate-300 text-slate-500 py-3.5 rounded-xl font-bold text-lg transition outline-none";
+            }
+        }
+
+        function pilihListrik(element, item, harga) {
+            document.querySelectorAll('.card-listrik').forEach(card => card.classList.remove('border-yellow-500', 'bg-yellow-50'));
+            element.classList.add('border-yellow-500', 'bg-yellow-50');
+            dataListrik = { item, harga }; validasiListrik();
+        }
+        function validasiListrik() {
+            const no = document.getElementById('input-listrik').value; const btn = document.getElementById('btn-listrik');
+            if (no.length >= 8 && dataListrik.item) {
+                btn.disabled = false; btn.innerText = `Bayar ${formatRupiah(dataListrik.harga)}`;
+                btn.className = "w-full max-w-xl mx-auto block bg-yellow-500 text-white hover:bg-yellow-600 py-3.5 rounded-xl font-bold text-lg shadow-md transition outline-none";
+            } else {
+                btn.disabled = true; btn.innerText = 'Lanjutkan';
+                btn.className = "w-full max-w-xl mx-auto block bg-slate-300 text-slate-500 py-3.5 rounded-xl font-bold text-lg transition outline-none";
+            }
+        }
+
+        function validasiPdamInput() {
+            const no = document.getElementById('input-pdam').value; const btnCek = document.getElementById('btn-cek-pdam');
+            if (no.length >= 6) {
+                btnCek.disabled = false; btnCek.className = "w-full mt-6 bg-blue-600 text-white hover:bg-blue-700 py-3 rounded-xl font-bold shadow-md transition outline-none";
+            } else {
+                btnCek.disabled = true; btnCek.className = "w-full mt-6 bg-slate-300 text-slate-500 py-3 rounded-xl font-bold transition outline-none";
+                document.getElementById('detail-tagihan').classList.add('hidden');
+                document.getElementById('btn-pdam').disabled = true;
+                document.getElementById('btn-pdam').className = "w-full max-w-xl mx-auto block bg-slate-300 text-slate-500 py-3.5 rounded-xl font-bold text-lg transition outline-none";
+            }
+        }
+        function cekTagihanPdam() {
+            document.getElementById('detail-tagihan').classList.remove('hidden');
+            const btn = document.getElementById('btn-pdam'); btn.disabled = false; 
+            btn.innerText = `Bayar Tagihan ${formatRupiah(hargaPdam)}`;
+            btn.className = "w-full max-w-xl mx-auto block bg-blue-600 text-white hover:bg-blue-700 py-3.5 rounded-xl font-bold text-lg shadow-md transition outline-none";
+        }
+
+        function pilihGames(element, item, harga) {
+            document.querySelectorAll('.card-games').forEach(card => card.classList.remove('border-purple-600', 'bg-purple-50'));
+            element.classList.add('border-purple-600', 'bg-purple-50');
+            dataGames = { item, harga }; validasiGames();
+        }
+        function validasiGames() {
+            const no = document.getElementById('input-games').value; const btn = document.getElementById('btn-games');
+            if (no.length >= 5 && dataGames.item) {
+                btn.disabled = false; btn.innerText = `Bayar ${formatRupiah(dataGames.harga)}`;
+                btn.className = "w-full max-w-xl mx-auto block bg-purple-600 text-white hover:bg-purple-700 py-3.5 rounded-xl font-bold text-lg shadow-md transition outline-none";
+            } else {
+                btn.disabled = true; btn.innerText = 'Lanjutkan';
+                btn.className = "w-full max-w-xl mx-auto block bg-slate-300 text-slate-500 py-3.5 rounded-xl font-bold text-lg transition outline-none";
+            }
+        }
+
+        function resetFormulir(layanan) {
+            if (layanan === 'Pulsa') {
+                document.getElementById('input-pulsa').value = ''; dataPulsa = { item: null, harga: 0 };
+                document.querySelectorAll('.card-pulsa').forEach(c => c.classList.remove('border-blue-600', 'bg-blue-50')); validasiPulsa();
+            } else if (layanan === 'Listrik') {
+                document.getElementById('input-listrik').value = ''; dataListrik = { item: null, harga: 0 };
+                document.querySelectorAll('.card-listrik').forEach(c => c.classList.remove('border-yellow-500', 'bg-yellow-50')); validasiListrik();
+            } else if (layanan === 'PDAM') {
+                document.getElementById('input-pdam').value = ''; validasiPdamInput();
+            } else if (layanan === 'Games') {
+                document.getElementById('input-games').value = ''; dataGames = { item: null, harga: 0 };
+                document.querySelectorAll('.card-games').forEach(c => c.classList.remove('border-purple-600', 'bg-purple-50')); validasiGames();
+            }
+        }
+
+        function bayar(layanan) {
+            let hargaTransaksi = 0; let pesan = '';
+            if (layanan === 'Pulsa') { hargaTransaksi = dataPulsa.harga; pesan = `Pengisian Pulsa Rp ${dataPulsa.item} berhasil!`; }
+            else if (layanan === 'Listrik') { hargaTransaksi = dataListrik.harga; pesan = `Pembelian Token Listrik Rp ${dataListrik.item} berhasil!\nKODE TOKEN: 1234 5678 9101 1121`; }
+            else if (layanan === 'PDAM') { hargaTransaksi = hargaPdam; pesan = `Pembayaran Tagihan Air PDAM berhasil!`; }
+            else if (layanan === 'Games') { hargaTransaksi = dataGames.harga; pesan = `Top Up ${dataGames.item} berhasil diproses!`; }
+
+            if (saldoSaatIni < hargaTransaksi) {
+                alert(`❌ TRANSAKSI GAGAL\n\nMaaf, saldo Anda tidak mencukupi untuk membayar ${formatRupiah(hargaTransaksi)}.`);
+                return;
+            }
+
+            saldoSaatIni -= hargaTransaksi;
+            catatTransaksi(`Pembayaran ${layanan}`, hargaTransaksi, 'keluar');
+            updateTampilanSaldo();
+            alert(`✅ TRANSAKSI BERHASIL\n\n${pesan}\nSaldo Anda telah dipotong sebesar ${formatRupiah(hargaTransaksi)}.`);
+            resetFormulir(layanan);
+            switchPage('beranda');
+        }
+    </script>
+</body>
+</html>

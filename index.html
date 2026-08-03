@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DompetKu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        button, a { -webkit-tap-highlight-color: transparent; }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <section id="landing" class="absolute inset-0 w-full min-h-screen bg-gradient-to-br from-blue-900 via-blue-700 to-indigo-600 flex flex-col items-center justify-center overflow-hidden z-20">
+        <!-- Tombol -->
+        <div class="absolute top-6 right-6 md:top-10 md:right-10 z-40 flex items-center gap-3">
+       <a href="login.html" class="px-5 py-2.5 bg-transparent text-white border border-white/50 rounded-full font-bold hover:bg-white/10 hover:border-white transition-all inline-block text-center">Login</a>
+            <button onclick="window.location.href='register.html'" class="px-5 py-2.5 bg-yellow-400 text-blue-900 rounded-full font-bold shadow-lg hover:bg-yellow-300 hover:shadow-xl transition-all outline-none">Register</button>
+        </div>
+
+        <!-- elemen -->
+        <div class="absolute top-10 left-10 w-32 h-32 bg-blue-400 rounded-full mix-blend-multiply filter blur-2xl opacity-50 animate-float"></div>
+        <div class="absolute bottom-20 right-10 w-48 h-48 bg-purple-400 rounded-full mix-blend-multiply filter blur-2xl opacity-50 animate-float" style="animation-delay: 2s;"></div>
+       <!-- ikon melayang -->
+        <div class="relative z-30 text-center px-6 max-w-2xl mx-auto flex flex-col items-center">
+            <div class="bg-white/10 p-6 rounded-3xl backdrop-blur-md mb-8 border border-white/20 shadow-2xl animate-float">
+                <svg class="w-20 h-20 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-black text-white mb-6 tracking-tight drop-shadow-md">
+                Keuangan Pintar di <span class="text-yellow-300">Genggamanmu</span>
+            </h1>
+            <p class="text-lg text-blue-100 mb-10 leading-relaxed font-light">
+                DompetKu memudahkan semua transaksi harianmu. Mulai dari isi pulsa, bayar PDAM, hingga transfer antar bank dan sesama pengguna dompetku, aman, dan tanpa ribet.
+            </p>
+        </div>
+    </section>
+
+    <script>
+        //jika sudah login
+        if(localStorage.getItem('isLoggedIn') === 'true') {
+            window.location.href = 'index2.html';
+        }
+    </script>
+</body>
+</html>
